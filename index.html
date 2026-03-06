@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💌 To My Yamuna — With Love, Karthick</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- Envelope Intro -->
+    <section class="envelope-section" id="envelopeSection">
+        <div class="envelope" id="envelope" onclick="openLetter()">
+            <div class="envelope-top"></div>
+            <div class="envelope-body">
+                <p class="envelope-text">💌</p>
+                <p class="envelope-name">To: Yamuna 💕</p>
+                <p class="tap-text">Tap to open my heart...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Letter Section -->
+    <section class="letter-section" id="letterSection">
+        <div class="letter-container">
+            <div class="letter-header">
+                <div class="rose-divider">🌹 ─────── 🌹 ─────── 🌹</div>
+                <h1 class="title">My Dearest Yamuna...</h1>
+                <p class="subtitle">என் உயிரே, என் அன்பே</p>
+                <div class="rose-divider">✦ ── ♡ ── ✦</div>
+            </div>
+
+            <div class="letter-body">
+                <p class="greeting">என் அன்பான Yamuna-வுக்கு,</p>
+
+                <p>
+                    From the very first moment I saw you, என் இதயம் உனக்காக மட்டுமே துடிக்கிறது.
+                    உன் புன்னகை என் உலகத்தையே ஒளிரச் செய்கிறது.
+                    Ever since you walked into my life, every single day blooms like a beautiful flower.
+                </p>
+
+                <p>
+                    உன் கண்களில் நான் என் எதிர்காலத்தைப் பார்க்கிறேன்.
+                    In your voice, I hear the sweetest melody.
+                    உன் அரவணைப்பில் நான் உலகமே மறந்து போகிறேன்.
+                    Even a second without you feels like an eternity.
+                </p>
+
+                <p>
+                    காலை எழும்போது உன் நினைவு, இரவு தூங்கும்போது உன் கனவு.
+                    You are the air I breathe, Yamuna.
+                    என் இதயத்தின் ஒவ்வொரு துடிப்பும் உன் பெயரைச் சொல்கிறது.
+                </p>
+
+                <p>
+                    You are my strength, my weakness, my happiness.
+                    இந்த உலகில் எனக்கு கிடைத்த மிகப் பெரிய வரம் நீதான்.
+                    Every journey with you feels like heaven.
+                </p>
+
+                <p>
+                    I promise to love you every single day of my life,
+                    to protect you, to make you smile, to be your everything.
+                    நீ என் நிகழ்காலம், என் எதிர்காலம், என் எப்போதும்.
+                </p>
+
+                <p class="poem">
+                    ✨ உன் விழிகளில் விழுந்தேன் — எழவே இல்லை,<br>
+                    உன் நினைவில் மூழ்கினேன் — மீளவே இல்லை,<br>
+                    உன் காதலில் சிறைப்பட்டேன் — விடுதலை வேண்டவே இல்லை. ✨
+                </p>
+
+                <p class="closing">
+                    This letter may end, but my love for you never will...<br>
+                    என்றென்றும் உன்னவன்.
+                </p>
+            </div>
+
+            <div class="letter-footer">
+                <div class="signature">
+                    <span class="heart-beat">❤️</span>
+                    <p>அன்புடன்,<br><span class="name">Karthick 💕</span></p>
+                </div>
+                <div class="rose-divider">🌹 ─────── 🌹 ─────── 🌹</div>
+            </div>
+        </div>
+
+        <!-- Music Toggle -->
+        <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+        <audio id="bgMusic" loop>
+            <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+        </audio>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

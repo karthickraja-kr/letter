@@ -1,0 +1,495 @@
+/* ── Reset & Base ── */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Serif Tamil', 'Dancing Script', serif;
+    background: linear-gradient(135deg, #1a0000, #330011, #1a0000);
+    color: #f5e6d3;
+    overflow-x: hidden;
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* ── Floating Hearts Background ── */
+.hearts-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg) scale(0.3);
+        opacity: 0;
+    }
+}
+
+/* ── Envelope Section ── */
+.envelope-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+    z-index: 2;
+}
+
+.envelope {
+    width: 280px;
+    height: 200px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    animation: envelopePulse 2s ease-in-out infinite;
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+}
+
+@keyframes envelopePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+.envelope-body {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #d4a574, #c4956a);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5),
+                inset 0 -3px 10px rgba(0, 0, 0, 0.1);
+    border: 2px solid #b8845a;
+}
+
+.envelope-top {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 100px solid #c9916b;
+    z-index: 1;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+}
+
+.envelope-text {
+    font-size: 50px;
+    z-index: 2;
+    animation: heartBounce 1s ease-in-out infinite;
+}
+
+@keyframes heartBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.tap-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 15px;
+    color: #5a3520;
+    margin-top: 8px;
+    z-index: 2;
+    letter-spacing: 1px;
+    animation: fadeInOut 2s ease-in-out infinite;
+}
+
+.envelope-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 18px;
+    font-weight: 700;
+    color: #4a2a15;
+    z-index: 2;
+    margin-top: 5px;
+    letter-spacing: 1.5px;
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* ── Envelope Open Animation ── */
+.envelope-section.hide {
+    animation: fadeOutUp 1s ease forwards;
+}
+
+@keyframes fadeOutUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-100px) scale(0.5); pointer-events: none; }
+}
+
+/* ── Letter Section ── */
+.letter-section {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.letter-section.show {
+    display: flex;
+    animation: fadeInUp 1.5s ease;
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(60px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Letter Container ── */
+.letter-container {
+    max-width: 700px;
+    width: 100%;
+    background: linear-gradient(170deg, #fdf6ee, #f7ead8, #fdf6ee);
+    color: #3a1c0a;
+    padding: 50px 45px;
+    border-radius: 4px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(180, 140, 100, 0.3),
+                inset 0 0 80px rgba(200, 170, 130, 0.15);
+    position: relative;
+    line-height: 2;
+    font-size: 17px;
+}
+
+/* Paper texture effect */
+.letter-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    border-radius: 4px;
+}
+
+/* Left red line (like a ruled page) */
+.letter-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50px;
+    bottom: 0;
+    width: 2px;
+    background: rgba(200, 80, 80, 0.15);
+    border-radius: 1px;
+}
+
+/* ── Letter Header ── */
+.letter-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 36px;
+    color: #8b1a1a;
+    margin: 15px 0 5px;
+    text-shadow: 1px 1px 2px rgba(139, 26, 26, 0.2);
+    animation: titleGlow 3s ease-in-out infinite;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: #a04040;
+    margin-bottom: 10px;
+    font-style: italic;
+    opacity: 0.85;
+}
+
+@keyframes titleGlow {
+    0%, 100% { text-shadow: 1px 1px 2px rgba(139, 26, 26, 0.2); }
+    50% { text-shadow: 0 0 15px rgba(200, 50, 50, 0.3), 1px 1px 2px rgba(139, 26, 26, 0.2); }
+}
+
+.rose-divider {
+    color: #c47070;
+    font-size: 14px;
+    letter-spacing: 4px;
+    opacity: 0.8;
+}
+
+/* ── Letter Body ── */
+.letter-body p {
+    margin-bottom: 20px;
+    text-align: justify;
+    text-indent: 30px;
+    opacity: 0;
+    animation: revealText 0.8s ease forwards;
+}
+
+.letter-body p:nth-child(1) { animation-delay: 0.3s; }
+.letter-body p:nth-child(2) { animation-delay: 0.6s; }
+.letter-body p:nth-child(3) { animation-delay: 0.9s; }
+.letter-body p:nth-child(4) { animation-delay: 1.2s; }
+.letter-body p:nth-child(5) { animation-delay: 1.5s; }
+.letter-body p:nth-child(6) { animation-delay: 1.8s; }
+.letter-body p:nth-child(7) { animation-delay: 2.1s; }
+.letter-body p:nth-child(8) { animation-delay: 2.4s; }
+
+@keyframes revealText {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.greeting {
+    font-weight: 700;
+    font-size: 19px;
+    color: #6b2020;
+    text-indent: 0 !important;
+}
+
+.poem {
+    text-align: center !important;
+    text-indent: 0 !important;
+    font-style: italic;
+    color: #7a2222;
+    background: rgba(200, 100, 100, 0.06);
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 3px solid rgba(200, 100, 100, 0.3);
+    border-right: 3px solid rgba(200, 100, 100, 0.3);
+    line-height: 2.4;
+}
+
+.closing {
+    text-align: center !important;
+    font-weight: 700;
+    color: #6b2020;
+    margin-top: 30px !important;
+}
+
+/* ── Letter Footer ── */
+.letter-footer {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.signature {
+    margin-bottom: 20px;
+}
+
+.signature p {
+    font-size: 18px;
+    color: #5a1a1a;
+    line-height: 1.8;
+}
+
+.name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    font-weight: 700;
+    color: #8b1a1a;
+    font-style: italic;
+}
+
+.heart-beat {
+    font-size: 40px;
+    display: inline-block;
+    animation: heartbeat 1.2s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    14% { transform: scale(1.2); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.2); }
+    70% { transform: scale(1); }
+}
+
+/* ── Music Button ── */
+.music-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 150, 150, 0.4);
+    background: rgba(100, 20, 20, 0.6);
+    backdrop-filter: blur(10px);
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-btn:hover {
+    background: rgba(150, 30, 30, 0.7);
+    transform: scale(1.1);
+    border-color: rgba(255, 150, 150, 0.7);
+}
+
+.music-btn.playing {
+    animation: btnPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes btnPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 100, 100, 0.4); }
+    50% { box-shadow: 0 0 0 12px rgba(255, 100, 100, 0); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .letter-section {
+        padding: 20px 10px;
+    }
+
+    .letter-container {
+        padding: 30px 20px;
+        font-size: 15px;
+        line-height: 1.9;
+        border-radius: 6px;
+    }
+
+    .letter-container::after {
+        left: 20px;
+    }
+
+    .title {
+        font-size: 26px;
+    }
+
+    .subtitle {
+        font-size: 15px;
+    }
+
+    .greeting {
+        font-size: 16px;
+    }
+
+    .rose-divider {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .poem {
+        padding: 12px 8px;
+        font-size: 14px;
+        line-height: 2.2;
+    }
+
+    .signature p {
+        font-size: 16px;
+    }
+
+    .name {
+        font-size: 24px;
+    }
+
+    .heart-beat {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 420px) {
+    .letter-container {
+        padding: 25px 16px;
+        font-size: 14px;
+        line-height: 1.85;
+    }
+
+    .letter-container::after {
+        left: 16px;
+    }
+
+    .title {
+        font-size: 22px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    .letter-body p {
+        text-indent: 20px;
+        margin-bottom: 16px;
+    }
+
+    .poem {
+        padding: 10px 6px;
+        font-size: 13px;
+        line-height: 2;
+    }
+
+    .envelope {
+        width: 220px;
+        height: 155px;
+    }
+
+    .envelope-top {
+        border-left: 110px solid transparent;
+        border-right: 110px solid transparent;
+        border-top: 78px solid #c9916b;
+    }
+
+    .envelope-text {
+        font-size: 40px;
+    }
+
+    .envelope-name {
+        font-size: 15px;
+    }
+
+    .tap-text {
+        font-size: 12px;
+    }
+
+    .music-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .rose-divider {
+        font-size: 10px;
+        letter-spacing: 0;
+    }
+
+    .name {
+        font-size: 20px;
+    }
+}
